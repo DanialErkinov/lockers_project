@@ -10,7 +10,6 @@ public class LockerRoom {
     }
 
     public void putStudent(Student student) {
-//        if (student.getLockerNum() != -1) {Messages.printPersonalizedError(student.getName(), Messages.alreadyHasError); return;}
         int chosenLocker = 0;
         boolean wasChosen = false;
         for (int i = 0; i < this.count; ++i) {
@@ -52,5 +51,9 @@ public class LockerRoom {
 
     public int getCurrentLockerNumber(int number) {
         return this.lockers[number].getNumber();
+    }
+
+    public int getCurrentLockerEmptySpace(int number) {
+        return this.lockers[number].getEmptySpace();
     }
 }

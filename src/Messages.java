@@ -4,7 +4,7 @@ public class Messages {
     public static String sizeError = " a locker size must be 1-100%n";
     public static String bagSizeError = " a bag must have 1-100 l%n";
     public static String capacityError = " a number of created lockers must be at least 1%n";
-    public static String commandError = " no such command exists%nList of commands: status, put <user> <bag size>, take <name>, exit%n";
+    public static String commandError = " no such command exists%nList of commands: status, report, put <user> <bag size>, take <name>, where <name>, exit%n";
     public static String noFitError = " got no free locker for them%n";
     public static String alreadyHasError = " already has a locker%n";
     public static String noLockerError = " has no locker%n";

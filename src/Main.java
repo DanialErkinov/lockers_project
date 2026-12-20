@@ -24,14 +24,38 @@ public class Main {
         sc.nextLine();
         String[] command = sc.nextLine().split(" ");
         while(!command[0].equals("exit")) {
+            int occupied = 0;
+            int occupiedBagSpace = 0;
+            int freeVolume = 0;
+            int occupiedVolume = 0;
             switch(command[0]) {
                 case "status":
                     for (int i = 0; i < count; ++i) {
                         String isFree = lockerRoom.getCurrentLockerFree(i);
                         int size = lockerRoom.getCurrentLockerSize(i);
                         int localNumber = lockerRoom.getCurrentLockerNumber(i);
-                        System.out.printf("Locker " + localNumber + " (" + size + " l) : " + isFree + "%n");
+                        System.out.printf("Locker " + localNumber + " (" + size + " l): " + isFree + "%n");
                     }
+                    break;
+                case "report":
+                    for (int i = 0; i < count; ++i) {
+                        String isFree = lockerRoom.getCurrentLockerFree(i);
+                        int size = lockerRoom.getCurrentLockerSize(i);
+                        int localNumber = lockerRoom.getCurrentLockerNumber(i);
+                        System.out.printf("Locker " + localNumber + " (" + size + " l): " + isFree);
+                        if (!isFree.equals("free")) {
+                            int empty = lockerRoom.getCurrentLockerEmptySpace(i);
+                            System.out.printf(", empty " + empty + " l");
+                            occupied += 1;
+                            occupiedVolume += size;
+                            occupiedBagSpace += size - empty;
+                        }
+                        else { freeVolume += size; }
+                        System.out.println();
+                    }
+                    System.out.printf("Occupied lockers: " + occupied + " of " + count + "%n");
+                    System.out.printf("Free volume: " + freeVolume + " l%n");
+                    System.out.printf("Occupied volume: " + occupiedVolume + " (bags " + (occupiedBagSpace) + " l, empty " + (occupiedVolume - occupiedBagSpace) + " l)%n");
                     break;
                 case "put":
                     if (command.length != 3) {
@@ -48,12 +72,11 @@ public class Main {
                     }
                     requestedStudentIndex = -1;
                     found = false;
-                    String findStudent = command[1];
                     for (int i = 0; i < studentCount; ++i) {
-                        if (findStudent.equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
+                        if (command[1].equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
                     }
                     if (found && student[requestedStudentIndex].getLockerNum() != -1) {
-                        Messages.printPersonalizedError(findStudent, Messages.alreadyHasError);
+                        Messages.printPersonalizedError(command[1], Messages.alreadyHasError);
                         break;
                     }
                     if (Integer.parseInt(command[2]) < 1 || Integer.parseInt(command[2]) > 100) {
@@ -71,15 +94,31 @@ public class Main {
                     }
                     requestedStudentIndex = -1;
                     found = false;
-                    String find = command[1];
                     for (int i = 0; i < studentCount; ++i) {
-                        if (find.equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
+                        if (command[1].equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
                     }
                     if (found) {
                         lockerRoom.take(student[requestedStudentIndex]);
+                        student[requestedStudentIndex] = new Student(null, 0);
                         break;
                     }
-                    Messages.printPersonalizedError(find, Messages.alienError);
+                    Messages.printPersonalizedError(command[1], Messages.alienError);
+                    break;
+                case "where":
+                    if (command.length != 2) {
+                        Messages.printError(Messages.commandError);
+                        break;
+                    }
+                    requestedStudentIndex = -1;
+                    found = false;
+                    for (int i = 0; i < studentCount; ++i) {
+                        if (command[1].equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
+                    }
+                    if (found && student[requestedStudentIndex].getLockerNum() != -1) {
+                        System.out.printf(command[1] + ": locker " + (student[requestedStudentIndex].getLockerNum() + 1) + "%n");
+                        break;
+                    }
+                    Messages.printPersonalizedError(command[1], Messages.alienError);
                     break;
                 case "exit":
                     break;
