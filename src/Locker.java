@@ -1,16 +1,31 @@
 public class Locker {
     private int number;
     private int size;
+    private Student owner;
     private boolean isFree = true;
 
     public Locker(int number, int size) {
         this.number = number;
         if (size >= 1 && size <= 100) {this.size = size;}
-        else Errors.printError(Errors.sizeError);
+        else {
+            Messages.printError(Messages.sizeError); Messages.causeCrash();}
+    }
+
+    public void putStudent(Student student) {
+        if (student.getBagSize() <= this.size && this.isFree) {
+            this.owner = student;
+            this.isFree = false;
+        }
+    }
+    public void take() {
+        if (!this.isFree) {
+            this.isFree = true;
+            this.owner = null;
+        }
     }
 
     public String isFree() {
-        return (this.isFree) ? "free" : "not free";
+        return (this.isFree) ? "free" : this.owner.getName() + " -> locker " + this.number + " (" + this.size + " l)";
     }
 
     public int getNumber() {
@@ -20,8 +35,4 @@ public class Locker {
     public int getSize() {
         return size;
     }
-
-    public void setNumber(int number) {this.number = number;}
-
-    public void setSize(int size) {this.size = size;}
 }
