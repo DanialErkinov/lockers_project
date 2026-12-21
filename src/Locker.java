@@ -7,7 +7,7 @@ public class Locker {
     public Locker(int number, int size) {
         this.number = number;
         if (size >= 1 && size <= 100) {this.size = size;}
-        else { Messages.printError(Messages.sizeError); Messages.causeCrash();}
+        else { Messages.printError(Messages.sizeError()); Messages.causeCrash();}
     }
 
     public void putStudent(Student student) {

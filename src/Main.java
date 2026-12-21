@@ -5,7 +5,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         int count;
         try {count = sc.nextInt();} catch (Exception InputMismatchException) {
-            Messages.printError(Messages.notIntError);
+            Messages.printError(Messages.notIntError());
             throw Messages.causeCrash();
         }
         int requestedStudentIndex;
@@ -16,7 +16,7 @@ public class Main {
         for (int i = 0; i < count; i++) {
             int size;
             try {size = sc.nextInt();} catch (Exception InputMismatchException) {
-                Messages.printError(Messages.notIntError);
+                Messages.printError(Messages.notIntError());
                 throw Messages.causeCrash();
             }
             lockerRoom.addLocker(i, size);
@@ -28,6 +28,8 @@ public class Main {
             int occupiedBagSpace = 0;
             int freeVolume = 0;
             int occupiedVolume = 0;
+            requestedStudentIndex = -1;
+            found = false;
             switch(command[0]) {
                 case "status":
                     for (int i = 0; i < count; ++i) {
@@ -59,7 +61,7 @@ public class Main {
                     break;
                 case "put":
                     if (command.length != 3) {
-                        Messages.printError(Messages.commandError);
+                        Messages.printError(Messages.commandError());
                         break;
                     }
                     boolean isIntInt;
@@ -67,33 +69,30 @@ public class Main {
                         isIntInt = false;
                     }
                     if (!isIntInt) {
-                        Messages.printError(Messages.commandError);
+                        Messages.printError(Messages.commandError());
                         break;
                     }
-                    requestedStudentIndex = -1;
-                    found = false;
                     for (int i = 0; i < studentCount; ++i) {
                         if (command[1].equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
                     }
                     if (found && student[requestedStudentIndex].getLockerNum() != -1) {
-                        Messages.printPersonalizedError(command[1], Messages.alreadyHasError);
+                        Messages.printPersonalizedError(command[1], Messages.alreadyHasError());
                         break;
                     }
                     if (Integer.parseInt(command[2]) < 1 || Integer.parseInt(command[2]) > 100) {
-                        Messages.printError(Messages.bagSizeError);
+                        Messages.printError(Messages.bagSizeError());
                         break;
                     }
+                    if (studentCount >= 100000) { Messages.printError(Messages.tooManyStudentsError()); Messages.causeCrash(); }
                     student[studentCount] = new Student(command[1], Integer.parseInt(command[2]));
                     lockerRoom.putStudent(student[studentCount]);
-                    studentCount += 1;
+                    ++studentCount;
                     break;
                 case "take":
                     if (command.length != 2) {
-                        Messages.printError(Messages.commandError);
+                        Messages.printError(Messages.commandError());
                         break;
                     }
-                    requestedStudentIndex = -1;
-                    found = false;
                     for (int i = 0; i < studentCount; ++i) {
                         if (command[1].equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
                     }
@@ -102,15 +101,13 @@ public class Main {
                         student[requestedStudentIndex] = new Student(null, 0);
                         break;
                     }
-                    Messages.printPersonalizedError(command[1], Messages.alienError);
+                    Messages.printPersonalizedError(command[1], Messages.alienError());
                     break;
                 case "where":
                     if (command.length != 2) {
-                        Messages.printError(Messages.commandError);
+                        Messages.printError(Messages.commandError());
                         break;
                     }
-                    requestedStudentIndex = -1;
-                    found = false;
                     for (int i = 0; i < studentCount; ++i) {
                         if (command[1].equals(student[i].getName())) { requestedStudentIndex = i; found = true; break; }
                     }
@@ -118,12 +115,10 @@ public class Main {
                         System.out.printf(command[1] + ": locker " + (student[requestedStudentIndex].getLockerNum() + 1) + "%n");
                         break;
                     }
-                    Messages.printPersonalizedError(command[1], Messages.alienError);
-                    break;
-                case "exit":
+                    Messages.printPersonalizedError(command[1], Messages.alienError());
                     break;
                 default:
-                    Messages.printError(Messages.commandError);
+                    Messages.printError(Messages.commandError());
             }
             command = sc.nextLine().split(" ");
         }

@@ -5,7 +5,7 @@ public class LockerRoom {
     LockerRoom(int capacity) {
         if (capacity > 0) {this.count = capacity;}
         else {
-            Messages.printError(Messages.capacityError); Messages.causeCrash();}
+            Messages.printError(Messages.capacityError()); Messages.causeCrash();}
         this.lockers = new Locker[this.count];
     }
 
@@ -23,7 +23,7 @@ public class LockerRoom {
                  }
              }
         }
-        if (!wasChosen) { Messages.printPersonalizedError(student.getName(), Messages.noFitError); return; }
+        if (!wasChosen) { Messages.printPersonalizedError(student.getName(), Messages.noFitError()); return; }
         lockers[chosenLocker].putStudent(student);
         student.setLockerNum(chosenLocker);
         String localMessage = (student.getName() + " -> locker " + lockers[chosenLocker].getNumber() + " (" + lockers[chosenLocker].getSize() + " l)");
@@ -31,9 +31,9 @@ public class LockerRoom {
     }
 
     public void take(Student name) {
-        if (name.getLockerNum() == -1) {Messages.printPersonalizedError(name.getName(), Messages.noLockerError); return; }
+        if (name.getLockerNum() == -1) {Messages.printPersonalizedError(name.getName(), Messages.noLockerError()); return; }
         lockers[name.getLockerNum()].take();
-        Messages.printTakeMessage(name.getName(), Messages.takeMessage, name.getLockerNum() + 1);
+        Messages.printTakeMessage(name.getName(), Messages.takeMessage(), name.getLockerNum() + 1);
         name.setLockerNum(-1);
     }
 
